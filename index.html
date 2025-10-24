@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WT-6- GST & Cake Order | 23CS2049 Web Tech Lab</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- ✅ jQuery CDN (always reliable) -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <h1>WT-6</h1>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="gst">GST Calculator</button>
+            <button class="tab-btn" data-tab="cake">Cake Order</button>
+        </div>
+
+        <!-- 💰 GST CALCULATOR -->
+        <div id="gst" class="tab-content active">
+            <h2>GST Calculator</h2>
+            <div class="form-group">
+                <label for="amount">Enter Amount (₹):</label>
+                <input type="number" id="amount" placeholder="Enter amount">
+            </div>
+
+            <div class="form-group">
+                <label for="gstRate">Select GST Rate (%):</label>
+                <select id="gstRate">
+                    <option value="0">-- Select Rate --</option>
+                    <option value="5">5%</option>
+                    <option value="12">12%</option>
+                    <option value="18">18%</option>
+                    <option value="28">28%</option>
+                </select>
+            </div>
+
+            <button id="calculateGST">Calculate</button>
+
+            <div class="result gst-result">
+                <p><strong>Actual Amount:</strong> ₹<span id="actualAmount">0.00</span></p>
+                <p><strong>GST Amount:</strong> ₹<span id="gstAmount">0.00</span></p>
+                <p><strong>Total Amount:</strong> ₹<span id="totalAmount">0.00</span></p>
+            </div>
+        </div>
+
+        <!-- 🍰 CAKE ORDER -->
+        <div id="cake" class="tab-content">
+            <h2>Cake Order Calculator</h2>
+
+            <div class="form-group">
+                <label for="cakeType">Select Cake Type:</label>
+                <select id="cakeType">
+                    <option value="0">-- Select Cake --</option>
+                    <option value="500">Chocolate Cake - ₹500</option>
+                    <option value="400">Vanilla Cake - ₹400</option>
+                    <option value="600">Red Velvet Cake - ₹600</option>
+                    <option value="550">Black Forest Cake - ₹550</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="quantity">Enter Quantity:</label>
+                <input type="number" id="quantity" min="1" placeholder="Enter quantity">
+            </div>
+
+            <div class="form-group">
+                <label>Add-ons:</label><br>
+                <input type="checkbox" class="addon" value="100"> Extra Cream (+₹100)<br>
+                <input type="checkbox" class="addon" value="150"> Fruits (+₹150)<br>
+                <input type="checkbox" class="addon" value="200"> Custom Design (+₹200)
+            </div>
+
+            <button id="calculateCake">Calculate Total</button>
+            <button id="resetCake">Reset</button>
+
+            <div class="result cake-result">
+                <p><strong>Cake Price:</strong> ₹<span id="cakePrice">0.00</span></p>
+                <p><strong>Add-ons Total:</strong> ₹<span id="addonTotal">0.00</span></p>
+                <p><strong>Quantity:</strong> <span id="qty">0</span></p>
+                <p><strong>Grand Total:</strong> ₹<span id="grandTotal">0.00</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
